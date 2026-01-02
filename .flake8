@@ -1,0 +1,36 @@
+[flake8]
+# 最大行長
+max-line-length = 120
+
+# 循環的複雑度（10以下を推奨）
+max-complexity = 10
+
+# 除外ディレクトリ
+exclude =
+    .git,
+    __pycache__,
+    venv,
+    .venv,
+    env,
+    build,
+    dist,
+    *.egg-info,
+    .mypy_cache,
+    .pytest_cache,
+    node_modules
+
+# 無視するエラーコード
+ignore =
+    # E203: コロン前の空白（blackと競合）
+    E203,
+    # W503: 演算子前の改行（blackと競合）
+    W503,
+    # E501: 行長超過（max-line-lengthで制御）
+    E501
+
+# ファイルごとの除外
+per-file-ignores =
+    # テストファイルでは一部ルールを緩和
+    tests/*:S101
+    # __init__.pyではunused importを許可
+    __init__.py:F401
